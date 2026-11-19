@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Under construction · Alexandre Marques</title>
+    <style>
+      :root {
+        --paper: #f7f0df;
+        --ink: #26221b;
+        --orange: #e2703a;
+        --yellow: #f2c14e;
+        --teal: #4f8a8b;
+        --cream: #fffaf0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(circle at 12% 8%, rgb(242 193 78 / 0.35) 0 90px, transparent 91px),
+          radial-gradient(circle at 88% 92%, rgb(79 138 139 / 0.22) 0 120px, transparent 121px),
+          var(--paper);
+        color: var(--ink);
+        font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+        overflow-x: hidden;
+      }
+
+      .tape {
+        position: fixed;
+        left: -10vw;
+        right: -10vw;
+        height: 26px;
+        background: repeating-linear-gradient(
+          -45deg,
+          var(--yellow) 0 18px,
+          var(--ink) 18px 36px
+        );
+        border-top: 3px solid var(--ink);
+        border-bottom: 3px solid var(--ink);
+        z-index: 1;
+      }
+
+      .tape.top {
+        top: 0;
+      }
+
+      .tape.bottom {
+        bottom: 0;
+        animation: slide 24s linear infinite;
+      }
+
+      @keyframes slide {
+        to {
+          transform: translateX(72px);
+        }
+      }
+
+      .card {
+        position: relative;
+        z-index: 2;
+        width: min(660px, 100%);
+        background: var(--cream);
+        border: 3px solid var(--ink);
+        border-radius: 26px;
+        box-shadow: 10px 12px 0 var(--ink);
+        padding: 26px 26px 30px;
+        text-align: center;
+      }
+
+      .name {
+        margin: 0 0 4px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--teal);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(34px, 8vw, 58px);
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+        font-weight: 950;
+      }
+
+      h1 span {
+        display: inline-block;
+        color: var(--orange);
+        transform: rotate(-2deg);
+      }
+
+      .pt {
+        margin: 8px 0 0;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--muted, #6c6558);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .sub {
+        margin: 14px auto 0;
+        max-width: 44ch;
+        font-size: 15px;
+        color: #5a5346;
+      }
+
+      .scene {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 8px 0 4px;
+      }
+
+      .cone {
+        transform-origin: 50% 100%;
+        animation: bob 3.4s ease-in-out infinite;
+      }
+
+      .cone.two {
+        animation-delay: -1.1s;
+      }
+
+      .cone.three {
+        animation-delay: -2.2s;
+      }
+
+      .hat {
+        transform-origin: 50% 100%;
+        animation: wobble 4.2s ease-in-out infinite;
+      }
+
+      .spark {
+        animation: twinkle 2.6s ease-in-out infinite;
+        transform-origin: center;
+      }
+
+      .spark:nth-of-type(2) {
+        animation-delay: -1.3s;
+      }
+
+      @keyframes bob {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-5px) rotate(-1.2deg);
+        }
+      }
+
+      @keyframes wobble {
+        0%,
+        100% {
+          transform: rotate(-2deg);
+        }
+        50% {
+          transform: rotate(2.4deg) translateY(-2px);
+        }
+      }
+
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.25;
+          transform: scale(0.85);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.1);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .tape.bottom,
+        .cone,
+        .hat,
+        .spark {
+          animation: none;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .card {
+          padding: 20px 18px 24px;
+          border-radius: 20px;
+          box-shadow: 6px 8px 0 var(--ink);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tape top" aria-hidden="true"></div>
+
+    <main class="card">
+      <p class="name">Alexandre Marques</p>
+      <h1>Under<br /><span>construction</span></h1>
+      <p class="pt">Em construção</p>
+
+      <svg class="scene" viewBox="0 0 600 250" role="img" aria-label="Cartoon construction scene with traffic cones and a hard hat">
+        <ellipse cx="300" cy="214" rx="240" ry="18" fill="#e7ddc7" />
+
+        <g stroke="#26221b" stroke-width="4" stroke-linejoin="round">
+          <g class="cone">
+            <path d="M120 206 L150 132 L180 206 Z" fill="#e2703a" />
+            <path d="M132 180 L168 180 L174 196 L126 196 Z" fill="#fffaf0" />
+            <rect x="108" y="204" width="84" height="14" rx="6" fill="#f2c14e" />
+          </g>
+
+          <g class="cone two">
+            <path d="M450 206 L476 144 L502 206 Z" fill="#e2703a" />
+            <path d="M460 184 L492 184 L497 198 L455 198 Z" fill="#fffaf0" />
+            <rect x="440" y="204" width="72" height="14" rx="6" fill="#f2c14e" />
+          </g>
+
+          <g class="hat">
+            <path d="M236 196 C236 146 264 122 300 122 C336 122 364 146 364 196 Z" fill="#f2c14e" />
+            <path d="M226 196 L374 196 C382 196 388 202 388 208 C388 216 380 220 372 220 L228 220 C220 220 212 216 212 208 C212 202 218 196 226 196 Z" fill="#e2703a" />
+            <path d="M300 128 L300 194" stroke="#26221b" stroke-width="4" fill="none" />
+            <path d="M262 160 C274 150 286 146 300 146" stroke="#fffaf0" stroke-width="6" fill="none" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <g fill="#26221b">
+          <path class="spark" d="M416 96 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 z" fill="#4f8a8b" />
+          <path class="spark" d="M188 92 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4 z" fill="#e2703a" />
+        </g>
+      </svg>
+
+      <p class="sub">The site is getting a fresh coat of paint. Back soon.</p>
+    </main>
+
+    <div class="tape bottom" aria-hidden="true"></div>
+  </body>
+</html>
